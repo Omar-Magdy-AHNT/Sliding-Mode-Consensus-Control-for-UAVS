@@ -283,9 +283,15 @@ class DroneController(Node):
             self.get_logger().info(f'{self.drone_name} Received Pose update: x={x2}, y={y2}, z={z2}')
             d1.get_logger().info(f'{d1.drone_name} Received Pose update: x={x1}, y={y1}, z={z1}')
             # Calculate control commands for current state
-            unp = (-kp * (p2 - p1)) - (0.1 * abs(p2 - p1) * np.sign(p2 - p1)) + p1 
-            unv = (-kv * (v2 - v1) )- (0.1 * abs(v2 - v1) * np.sign(v2 - v1)) + v1
-            una = (-ka * (a2 - a1) )- (0.1 * abs(a2 - a1) * np.sign(a2 - a1)) + a1
+            # Sliding-mode term as written in Report.pdf (Sec. III-A): -rho * ||eps|| * sgn(S), S = eps.
+            # eps stacks the position, velocity and acceleration errors; ||eps|| is its Euclidean norm.
+            # (The earlier code used abs(e) * sign(e) per component, which equals e, i.e. a linear gain.)
+            eps = np.concatenate((p2 - p1, v2 - v1, a2 - a1))
+            eps_norm = np.linalg.norm(eps)
+            rho = 0.1
+            unp = (-kp * (p2 - p1)) - (rho * eps_norm * np.sign(p2 - p1)) + p1
+            unv = (-kv * (v2 - v1)) - (rho * eps_norm * np.sign(v2 - v1)) + v1
+            una = (-ka * (a2 - a1)) - (rho * eps_norm * np.sign(a2 - a1)) + a1
 
             # Send control commands (position, velocity, acceleration)
             setpoint.position.x = unp[0]
