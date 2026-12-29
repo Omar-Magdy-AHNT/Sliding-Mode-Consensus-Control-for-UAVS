@@ -13,11 +13,11 @@ For a detailed explanation of the methodology, simulations, and results, please 
 - [Centralized Consensus Control for UAVs](/Simulation%20Matlab/Consensus%20control%20with%20SMC%20low%20Level%20controller/Formation.slx)  
 
 #### ArduPilot-Gazebo  
-1. Run Software in the Loop for the **[Leader](/Simulation%20Gazebo/sitl1.sh)** and **[Follower](/Simulation%20Gazebo/sitl2.sh)**  
-2. Launch the **[APM Configuration](/Simulation%20Gazebo/apmx.launch)**  
-3. Start the **[Gazebo Environment](/Simulation%20Gazebo/gaz2.sh)**  
-4. Run the **[Consensus Controller](/Simulation%20Gazebo/Controller.py)**  
-5. Execute the **[Leader Trajectory](/Simulation%20Gazebo/circle.py)**  
+1. Run Software in the Loop for the **[Leader](/SImulation%20Gazebo/sitl1.sh)** and **[Follower](/SImulation%20Gazebo/sitl2.sh)**  
+2. Launch the **[APM Configuration](/SImulation%20Gazebo/apmx.launch)**  
+3. Start the **[Gazebo Environment](/SImulation%20Gazebo/gaz2.sh)**  
+4. Run the **[Consensus Controller](/SImulation%20Gazebo/Controller.py)**  
+5. Execute the **[Leader Trajectory](/SImulation%20Gazebo/circle.py)**  
 
 ### Video Preview 
 [![Download the Video](/Media/Simulation.jpeg)](/Media/Simulation.mp4)
